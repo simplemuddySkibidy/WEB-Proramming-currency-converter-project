@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CurrencyNow — конвертер валют</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <h1 class="logo"><span data-icon="banknote"></span> CurrencyNow</h1>
+    <p class="tagline">Конвертер валют по актуальному курсу</p>
+  </header>
+
+  <main class="container">
+    <section class="card converter">
+      <div class="field">
+        <label for="amount">Сумма</label>
+        <input id="amount" class="amount-input" type="number" inputmode="decimal" min="0" step="any" placeholder="0">
+      </div>
+
+      <div class="pair">
+        <div class="field">
+          <div class="label-row">
+            <label for="from">Из</label>
+            <button type="button" id="fav-from" class="icon-btn" aria-pressed="false"><span data-icon="star"></span></button>
+          </div>
+          <select id="from"></select>
+        </div>
+
+        <button type="button" id="swap" class="swap" aria-label="Поменять валюты местами" title="Поменять местами">
+          <span data-icon="swap"></span>
+        </button>
+
+        <div class="field">
+          <div class="label-row">
+            <label for="to">В</label>
+            <button type="button" id="fav-to" class="icon-btn" aria-pressed="false"><span data-icon="star"></span></button>
+          </div>
+          <select id="to"></select>
+        </div>
+      </div>
+
+      <div class="result" aria-live="polite">
+        <p class="result-from" id="result-from">&nbsp;</p>
+        <p class="result-to" id="result-to">…</p>
+        <p class="result-rate" id="result-rate"></p>
+      </div>
+
+      <button type="button" id="convert" class="btn">Конвертировать и сохранить</button>
+
+      <p id="status" class="status" hidden>
+        <span id="status-text"></span>
+        <button type="button" id="retry" class="link-btn" hidden>Повторить</button>
+      </p>
+    </section>
+
+    <section class="card">
+      <h2><span data-icon="star"></span> Избранные валюты</h2>
+      <div id="fav-list" class="fav-list"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2><span data-icon="chart"></span> График курса</h2>
+        <div class="seg" role="group" aria-label="Период">
+          <button type="button" data-days="7">7 дней</button>
+          <button type="button" data-days="30">30 дней</button>
+        </div>
+      </div>
+      <p id="chart-info" class="muted"></p>
+      <div id="chart-wrap" class="chart-wrap"></div>
+      <div id="tooltip" class="tooltip" hidden></div>
+      <div id="chart-stats" class="stats"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2><span data-icon="clock"></span> История конвертаций</h2>
+        <button type="button" id="clear-history" class="link-btn" hidden>Очистить всё</button>
+      </div>
+      <ul id="history-list" class="history"></ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    Курсы: currency-api (fawazahmed0), обновляются раз в день
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
